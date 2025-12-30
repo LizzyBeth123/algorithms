@@ -1,0 +1,27 @@
+length = 0
+words = 0
+vowels = 0
+inWord = FALSE
+
+READ char
+WHILE char != '.'
+  length = length + 1
+  IF char == ' ' THEN
+    IF inWord == TRUE THEN
+      words = words + 1
+      inWord = FALSE
+  ELSE IF char IN ['a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'] THEN
+    vowels = vowels + 1
+    inWord = TRUE
+  ELSE
+    inWord = TRUE
+  READ char
+END WHILE
+
+// count last word
+IF inWord == TRUE THEN
+  words = words + 1
+
+PRINT "Length:", length
+PRINT "Words:", words
+PRINT "Vowels:", vowels
